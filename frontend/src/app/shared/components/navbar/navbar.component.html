@@ -1,0 +1,114 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container-fluid">
+
+    <!-- 🏠 Marca / logo -->
+    <a
+      class="navbar-brand fw-bold d-flex align-items-center"
+      routerLink="/"
+      routerLinkActive="active"
+      style="cursor: pointer;"
+    >
+      ⚒ <span class="ms-2">ToolHouse</span>
+    </a>
+
+    <!-- Botón colapsable (móvil) -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navegación -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <!-- Invitados -->
+        <ng-container *ngIf="!(isLoggedIn$ | async)">
+          <li class="nav-item"><a class="nav-link" routerLink="/login">Login</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/register">Registro</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/forgot-password">Recuperar</a></li>
+        </ng-container>
+
+        <!-- Usuarios -->
+        <ng-container *ngIf="isLoggedIn$ | async">
+          <ng-container *ngIf="user$ | async as user">
+
+            <li class="nav-item"><a class="nav-link" routerLink="/products">Productos</a></li>
+            <li class="nav-item"><a class="nav-link" routerLink="/support">Soporte</a></li>
+
+            <!-- Solo ADMIN: Panel -->
+            <li class="nav-item" *ngIf="hasRole(user, 'ADMIN')">
+              <a class="nav-link" routerLink="/admin/dashboard">Admin</a>
+            </li>
+
+            <!-- Notificaciones -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle position-relative" href="#" data-bs-toggle="dropdown">
+                🔔
+                <span
+                  *ngIf="unreadCount() > 0"
+                  class="badge bg-danger position-absolute top-0 start-100 translate-middle"
+                >
+                  {{ unreadCount() }}
+                </span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li *ngFor="let n of notifications | slice:0:5">
+                  <a class="dropdown-item">
+                    {{ n.message }}<br />
+                    <small class="text-muted">{{ n.createdAt | date: 'short' }}</small>
+                  </a>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li><a class="dropdown-item" routerLink="/notifications">Ver todas</a></li>
+              </ul>
+            </li>
+
+            <!-- Carrito -->
+            <li class="nav-item">
+              <a class="nav-link position-relative" routerLink="/cart">
+                🛒
+                <span
+                  *ngIf="cartCount$ | async as count"
+                  class="badge bg-primary position-absolute top-0 start-100 translate-middle"
+                >
+                  {{ count }}
+                </span>
+              </a>
+            </li>
+
+            <!-- Perfil -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                👤 {{ user.username }}
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" routerLink="/user/profile">Mi Perfil</a></li>
+                <li><a class="dropdown-item" routerLink="/user/change-password">Cambiar Contraseña</a></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li><a class="dropdown-item text-danger" (click)="logout()">Salir</a></li>
+              </ul>
+            </li>
+
+            <!-- 🌙/🌞 Tema -->
+            <li class="nav-item">
+              <button class="btn btn-sm btn-outline-secondary ms-2" (click)="toggleTheme()">
+                <ng-container *ngIf="currentTheme === 'light'; else darkIcon">🌙</ng-container>
+                <ng-template #darkIcon>☀️</ng-template>
+              </button>
+            </li>
+
+          </ng-container>
+        </ng-container>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+

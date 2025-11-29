@@ -1,0 +1,11 @@
+.container {
+  max-width: 500px;
+}
+
+h2 {
+  font-weight: 600;
+}
+
+.text-muted {
+  font-style: italic;
+}

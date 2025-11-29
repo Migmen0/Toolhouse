@@ -1,0 +1,25 @@
+h2 {
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: var(--color-text);
+}
+
+.list-group-item {
+  font-size: 0.95rem;
+}
+
+table {
+  margin-top: 1rem;
+}
+
+.badge {
+  font-size: 0.85rem;
+  padding: 0.4em 0.6em;
+}
+
+.btn-group button {
+  min-width: 120px;
+  margin-bottom: 0.5rem;
+}
+
+

@@ -1,0 +1,20 @@
+.support-create {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+button {
+  transition: all 0.3s ease;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.alert {
+  font-weight: 500;
+  border-radius: 8px;
+}
+
+

@@ -1,0 +1,49 @@
+<!-- 🆕 Formulario de nuevo ticket -->
+<div *ngIf="isCreating" class="p-4">
+  <h2>🆕 Crear Nuevo Ticket</h2>
+
+  <div class="mb-3">
+    <label for="subject" class="form-label">Asunto</label>
+    <input id="subject" type="text" [(ngModel)]="newTicket.subject" class="form-control" placeholder="Asunto del ticket">
+  </div>
+
+  <div class="mb-3">
+    <label for="message" class="form-label">Mensaje</label>
+    <textarea id="message" [(ngModel)]="newTicket.message" class="form-control" rows="4" placeholder="Describe tu problema o pregunta..."></textarea>
+  </div>
+
+  <button class="btn btn-success" (click)="createTicket()">💬 Enviar Ticket</button>
+  <button class="btn btn-secondary ms-2" routerLink="/support">⬅ Cancelar</button>
+</div>
+
+<!-- 🧾 Vista de ticket existente -->
+<div class="p-4" *ngIf="ticket && !isCreating">
+  <h2>🎫 Ticket #{{ ticket.id }} - {{ ticket.subject }}</h2>
+  <p><strong>Estado:</strong>
+    <span class="badge bg-info">{{ ticket.status }}</span>
+  </p>
+  <p><strong>Mensaje inicial:</strong> {{ ticket.message }}</p>
+
+  <hr>
+
+  <h4>📌 Conversación</h4>
+  <ul class="list-group mb-3">
+    <li *ngFor="let r of ticket.responses" class="list-group-item">
+      <strong>{{ r.admin?.username || ticket.user.username }}</strong>:
+      {{ r.message }}
+      <small class="text-muted">({{ r.createdAt | date:'short' }})</small>
+    </li>
+  </ul>
+
+  <div class="mb-3">
+    <textarea [(ngModel)]="newMessage" class="form-control" placeholder="Escribir respuesta..."></textarea>
+  </div>
+  <button class="btn btn-primary" (click)="sendResponse()">💬 Enviar</button>
+</div>
+
+<!-- ❌ Errores -->
+<div *ngIf="!ticket && !loading && !isCreating" class="alert alert-danger">
+  {{ error }}
+</div>
+
+

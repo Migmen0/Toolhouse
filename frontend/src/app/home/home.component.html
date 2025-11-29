@@ -1,0 +1,82 @@
+<div class="home-container">
+  <!-- 🏷️ Hero / Banner -->
+  <section class="hero-section text-center text-white py-5">
+    <div class="container">
+      <h1 class="fw-bold mb-3">Bienvenido a ToolHouse 🛠️</h1>
+      <p class="lead">Encuentra herramientas, materiales y productos al mejor precio</p>
+
+
+      <div class="input-group mt-4 mx-auto search-bar">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Buscar productos..."
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="search()"
+        />
+        <button class="btn btn-warning" (click)="search()">🔎 Buscar</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 📂 Categorías -->
+  <section class="categories container my-5">
+    <h2 class="mb-4 text-center text-md-start">Explora por categoría</h2>
+    <div class="row g-3">
+      <div
+        class="col-6 col-md-3"
+        *ngFor="let category of categories"
+        (click)="goToCategory(category.name)"
+      >
+        <div class="category-card text-center p-3 shadow-sm">
+          <h5>{{ category.name }}</h5>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 🌟 Productos destacados -->
+  <section class="featured-products container my-5">
+    <h2 class="mb-4 text-center text-md-start">Productos destacados</h2>
+
+
+    <div *ngIf="loading" class="text-center my-5">
+      <div class="spinner-border text-primary" role="status"></div>
+    </div>
+
+
+    <div class="row g-4" *ngIf="!loading && products.length">
+      <div
+        class="col-12 col-sm-6 col-md-4 col-lg-3"
+        *ngFor="let product of products"
+      >
+        <div class="card h-100 shadow-sm product-card" (click)="goToProduct(product.id)">
+          <img
+            *ngIf="product.imageUrl; else noImage"
+            [src]="'http://localhost:8080' + product.imageUrl"
+            alt="{{ product.name }}"
+            class="card-img-top"
+          />
+          <ng-template #noImage>
+            <div class="no-image text-muted text-center py-5">📦 Sin imagen</div>
+          </ng-template>
+
+
+          <div class="card-body">
+            <h5 class="card-title text-truncate">{{ product.name }}</h5>
+            <p class="card-text text-muted small text-truncate">
+              {{ product.description }}
+            </p>
+            <p class="price fw-bold text-primary mb-0">{{ product.price | currency }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+
+

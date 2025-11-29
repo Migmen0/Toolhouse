@@ -1,0 +1,75 @@
+<div class="container py-4">
+  <h2 class="mb-3">👥 Usuarios</h2>
+
+  <!-- Barra de búsqueda -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="🔍 Buscar por usuario o email..."
+        [(ngModel)]="searchTerm"
+        (input)="filterUsers()"
+      />
+    </div>
+  </div>
+
+  <!-- Estado -->
+  <div *ngIf="loading" class="alert alert-info">Cargando...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <!-- Tabla -->
+  <div class="table-responsive" *ngIf="!loading && filteredUsers.length > 0">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Usuario</th>
+        <th>Email</th>
+        <th>Roles</th>
+        <th>Activo</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let u of filteredUsers; trackBy: trackByUserId">
+        <td>{{ u.id }}</td>
+        <td>
+          <a [routerLink]="['/admin/users', u.id]" class="fw-bold">
+            {{ u.username }}
+          </a>
+        </td>
+        <td>{{ u.email }}</td>
+        <td>
+            <span class="badge bg-secondary me-1" *ngFor="let role of u.roles">
+              {{ role }}
+            </span>
+        </td>
+        <td>
+            <span class="badge" [ngClass]="u.enabled ? 'bg-success' : 'bg-secondary'">
+              {{ u.enabled ? 'Sí' : 'No' }}
+            </span>
+        </td>
+        <td class="text-center">
+          <button class="btn btn-sm btn-warning me-1" (click)="makeAdmin(u.id)">⭐ Admin</button>
+          <button
+            class="btn btn-sm"
+            [ngClass]="u.enabled ? 'btn-outline-secondary' : 'btn-outline-success'"
+            (click)="toggleEnabled(u)"
+          >
+            {{ u.enabled ? 'Deshabilitar' : 'Habilitar' }}
+          </button>
+          <button class="btn btn-sm btn-danger ms-1" (click)="deleteUser(u.id)">🗑️</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Sin resultados -->
+  <div *ngIf="!loading && filteredUsers.length === 0" class="alert alert-warning">
+    No se encontraron usuarios.
+  </div>
+</div>
+
+

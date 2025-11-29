@@ -1,0 +1,21 @@
+h2 {
+  font-weight: bold;
+  color: var(--color-text);
+}
+
+table {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+td, th {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.badge {
+  font-size: 0.85rem;
+  padding: 0.4em 0.6em;
+}
+
+

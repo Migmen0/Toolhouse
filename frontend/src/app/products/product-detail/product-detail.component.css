@@ -1,0 +1,72 @@
+.container {
+  max-width: 1100px;
+  color: var(--color-dark); /* 🟢 texto por defecto */
+}
+
+/* 🖼️ Imagen principal */
+.product-image {
+  max-height: 450px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 🏷️ Título y precio */
+.product-title {
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--color-dark); /* Usa variable del tema */
+}
+
+.product-price {
+  color: var(--color-primary);
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* 🧾 Descripción */
+.product-description {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-dark); /* ✅ texto oscuro legible */
+  margin-top: 1rem;
+  transition: color 0.3s ease;
+}
+
+/* 🌙 Tema oscuro */
+:root[data-theme="dark"] .container {
+  color: var(--color-light);
+}
+
+:root[data-theme="dark"] .product-title {
+  color: #ffffff; /* 🔹 blanco puro para título */
+}
+
+:root[data-theme="dark"] .product-description {
+  color: #e0e0e0; /* 🔹 gris claro legible */
+}
+
+:root[data-theme="dark"] .product-price {
+  color: var(--color-primary);
+}
+
+/* 📱 Responsivo */
+@media (max-width: 768px) {
+  .product-image {
+    max-height: 300px;
+  }
+
+  .product-title {
+    font-size: 1.4rem;
+  }
+
+  .product-price {
+    font-size: 1.6rem;
+  }
+
+  .product-description {
+    font-size: 0.95rem;
+  }
+}
+
+

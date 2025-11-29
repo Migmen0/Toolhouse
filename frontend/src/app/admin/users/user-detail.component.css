@@ -1,0 +1,26 @@
+/* src/app/admin/users/user-detail.component.css */
+
+/* Lista de datos */
+.list-group-item {
+  font-size: 0.95rem;
+}
+
+/* Roles */
+.roles-container {
+  padding: 0.5rem 0;
+}
+
+.form-check {
+  margin-right: 1rem;
+}
+
+/* Acciones */
+.actions {
+  margin-top: 1rem;
+}
+
+.actions button {
+  min-width: 150px;
+}
+
+

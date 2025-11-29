@@ -1,0 +1,28 @@
+h2 {
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: var(--color-text);
+}
+
+form {
+  max-width: 600px;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+input, textarea, select {
+  border-radius: 6px;
+}
+
+.text-danger,
+.invalid-feedback {
+  font-size: 0.85rem;
+}
+
+button {
+  min-width: 140px;
+}
+
+

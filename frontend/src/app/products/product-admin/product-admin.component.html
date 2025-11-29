@@ -1,0 +1,107 @@
+<div class="container py-4">
+  <h3>🛠️ Agregar nuevo producto</h3>
+
+
+  <form [formGroup]="form" (ngSubmit)="submit()" enctype="multipart/form-data" novalidate>
+    <!-- Nombre -->
+    <div class="mb-3">
+      <label class="form-label">Nombre *</label>
+      <input
+        class="form-control"
+        [class.is-invalid]="form.get('name')?.invalid && form.get('name')?.touched"
+        formControlName="name"
+        placeholder="Ej: Taladro inalámbrico"
+      />
+      <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="invalid-feedback">
+        El nombre del producto es obligatorio.
+      </div>
+    </div>
+
+
+    <!-- Descripción -->
+    <div class="mb-3">
+      <label class="form-label">Descripción</label>
+      <textarea class="form-control" formControlName="description" rows="3" placeholder="Detalles del producto..."></textarea>
+    </div>
+
+
+    <!-- Precio -->
+    <div class="mb-3">
+      <label class="form-label">Precio *</label>
+      <input
+        type="number"
+        class="form-control"
+        [class.is-invalid]="form.get('price')?.invalid && form.get('price')?.touched"
+        formControlName="price"
+        min="0"
+        step="0.01"
+        placeholder="Ej: 49.99"
+      />
+      <div *ngIf="form.get('price')?.invalid && form.get('price')?.touched" class="invalid-feedback">
+        Ingresa un precio válido.
+      </div>
+    </div>
+
+
+    <!-- Stock -->
+    <div class="mb-3">
+      <label class="form-label">Stock *</label>
+      <input
+        type="number"
+        class="form-control"
+        [class.is-invalid]="form.get('stock')?.invalid && form.get('stock')?.touched"
+        formControlName="stock"
+        min="0"
+        placeholder="Ej: 100"
+      />
+      <div *ngIf="form.get('stock')?.invalid && form.get('stock')?.touched" class="invalid-feedback">
+        Ingresa una cantidad de stock válida.
+      </div>
+    </div>
+
+
+    <!-- SKU -->
+    <div class="mb-3">
+      <label class="form-label">SKU</label>
+      <input class="form-control" formControlName="sku" placeholder="Ej: TH-1234" />
+    </div>
+
+
+    <!-- Categoría -->
+    <div class="mb-3">
+      <label class="form-label">Categoría *</label>
+      <select
+        class="form-select"
+        formControlName="categoryId"
+        [class.is-invalid]="form.get('categoryId')?.invalid && form.get('categoryId')?.touched"
+      >
+        <option [ngValue]="null" disabled selected>Selecciona una categoría</option>
+        <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+      </select>
+      <div *ngIf="form.get('categoryId')?.invalid && form.get('categoryId')?.touched" class="invalid-feedback">
+        Debes seleccionar una categoría antes de continuar.
+      </div>
+    </div>
+
+
+    <!-- Imagen -->
+    <div class="mb-3">
+      <label class="form-label">Imagen</label>
+      <input type="file" (change)="onFileChange($event)" class="form-control" />
+      <img *ngIf="imagePreview" [src]="imagePreview" class="img-thumbnail mt-3" width="200" />
+    </div>
+
+
+    <!-- Botón -->
+    <button class="btn btn-success" [disabled]="loading">Guardar producto</button>
+
+
+    <!-- Mensajes -->
+    <div *ngIf="error" class="alert alert-danger mt-3">{{ error }}</div>
+    <div *ngIf="success" class="alert alert-success mt-3">{{ success }}</div>
+  </form>
+</div>
+
+
+
+

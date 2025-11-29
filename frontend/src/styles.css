@@ -1,0 +1,313 @@
+/* 🎨 Estilos globales ToolHouse Pro */
+/* ---------------------------------- */
+/* Paleta ferretera profesional y moderna */
+
+:root {
+  --color-primary: #ff7a00;        /* Naranja herramienta */
+  --color-secondary: #0056b3;      /* Azul industrial */
+  --color-success: #2e7d32;
+  --color-danger: #c62828;
+  --color-warning: #ffa000;
+  --color-info: #0288d1;
+  --color-light: #f4f6f8;
+  --color-dark: #1c1c1c;           /* Negro suave para texto */
+  --color-surface: #ffffff;
+
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --radius-md: 8px;
+
+  --font-family-base: 'Poppins', 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+}
+
+/* ------------------------------ */
+/* Reset básico */
+/* ------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  font-family: var(--font-family-base);
+  line-height: 1.6;
+}
+
+/* ------------------------------ */
+/* Tipografía general */
+/* ------------------------------ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--color-dark); /* 🟢 Texto negro elegante */
+  margin-bottom: 0.75rem;
+}
+
+p, span, li, label, input, select, textarea {
+  color: var(--color-dark); /* 🟢 Texto general oscuro */
+}
+
+p {
+  margin-bottom: 0.75rem;
+}
+
+/* ------------------------------ */
+/* Links */
+/* ------------------------------ */
+a {
+  color: var(--color-dark); /* 🟢 Negro natural */
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: var(--color-primary); /* 🟠 Naranja brillante al pasar */
+  text-decoration: underline;
+}
+
+/* ------------------------------ */
+/* Botones base */
+/* ------------------------------ */
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #fff;
+  background-color: var(--color-primary);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+  background-color: var(--color-secondary);
+}
+
+/* ------------------------------ */
+/* Layout base */
+/* ------------------------------ */
+.main-content {
+  flex: 1;
+  padding: 1.5rem;
+  margin-top: 70px;
+  background-color: var(--color-light);
+}
+
+/* ------------------------------ */
+/* Navbar mejorado */
+/* ------------------------------ */
+.navbar {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+  font-weight: 500;
+}
+
+
+
+
+/* 🧰 Estilo especial para el título ToolHouse */
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, #ff7a00 20%, #ffb84d 80%);
+  -webkit-background-clip: text;
+  color: #ff8c1a;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+:root[data-theme="dark"] .navbar-brand {
+  background: linear-gradient(90deg, #ffb84d 10%, #ffd54f 90%);
+  -webkit-background-clip: text;
+  color: #ffcc66;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+
+
+
+
+.navbar a {
+  color: #fff !important;
+  transition: opacity 0.3s ease;
+}
+
+.navbar a:hover {
+  opacity: 0.85;
+}
+
+/* ------------------------------ */
+/* Footer siempre abajo */
+/* ------------------------------ */
+app-footer {
+  margin-top: auto;
+  background-color: var(--color-dark);
+  color: #fff;
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+}
+
+/* ------------------------------ */
+/* Cards / Productos base */
+/* ------------------------------ */
+.card {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background-color: var(--color-surface);
+  color: var(--color-dark);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ------------------------------ */
+/* Tema oscuro (automático con ThemeService) */
+/* ------------------------------ */
+:root[data-theme="dark"] {
+  --color-bg: #121212;
+  --color-text: #e0e0e0;
+  --color-primary: #ff9800;
+  --color-secondary: #64b5f6;
+  --color-surface: #1e1e1e;
+  --color-light: #242424;
+  --color-dark: #fafafa;
+}
+
+/* 🌙 Aplicación de modo oscuro */
+[data-theme="dark"] body,
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] li,
+[data-theme="dark"] label,
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  color: var(--color-text);
+}
+
+[data-theme="dark"] .navbar {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+}
+
+[data-theme="dark"] .card {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+[data-theme="dark"] app-footer {
+  background-color: #0d0d0d;
+}
+
+/* ------------------------------ */
+/* Scrollbar minimalista */
+/* ------------------------------ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-light);
+}
+
+
+/* 🛒 Descripciones de productos y categorías */
+.product-card p,
+.category-card p,
+.card-text,
+.text-muted,
+.description,
+p,
+span,
+li,
+small {
+  color: var(--color-dark);
+  transition: colo 0.3s ease;
+}
+
+/* 🌓 Modo oscuro — mejorar legibilidad */
+:root[data-theme="dark"] .product-card p,
+:root[data-theme="dark"] .category-card p,
+:root[data-theme="dark"] .card-text,
+:root[data-theme="dark"] .text-muted,
+:root[data-theme="dark"] .description,
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] span,
+:root[data-theme="dark"] li,
+:root[data-theme="dark"] small {
+  color: #ffffff; /* texto claro */
+}
+
+/* ✨ Títulos de producto/categoría */
+.product-card h5,
+.category-card h5,
+.card-title {
+  color: var(--color-secondary);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+:root[data-theme="dark"] .product-card h5,
+:root[data-theme="dark"] .category-card h5,
+:root[data-theme="dark"] .card-title {
+  color: #ffb74d; /* azul más claro y legible */
+}
+
+.price,
+.product-price {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+:root[data-theme="dark"] .price,
+:root[data-theme="dark"] .product-price {
+  color: #81c784;
+}
+
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .product-card,
+:root[data-theme="dark"] .category-card {
+  background-color: #1f1f1f;
+  border: 1px solid #2a2a2a;
+}
+
+/* ✔️ Forzar texto NEGRO en los pop-ups (dropdown-menu) para cualquier tema */
+.dropdown-menu,
+.dropdown-item,
+.dropdown-item small {
+  color: #000 !important;
+}
+
+/* ✔️ Para que el fondo del dropdown sea siempre blanco */
+.dropdown-menu {
+  background-color: #ffffff !important;
+}
+
+
+
+
+
+
+

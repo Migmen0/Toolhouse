@@ -1,0 +1,13 @@
+body {
+  background-color: var(--color-light);
+  font-family: var(--font-family-base);
+}
+
+.badge {
+  font-size: 0.8rem;
+  margin-left: 5px;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+

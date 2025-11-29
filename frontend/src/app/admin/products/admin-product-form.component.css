@@ -1,0 +1,23 @@
+h2 {
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: var(--color-text);
+}
+
+form {
+  max-width: 650px;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+.text-danger {
+  font-size: 0.85rem;
+}
+
+button {
+  min-width: 140px;
+}
+
+

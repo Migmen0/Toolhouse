@@ -1,0 +1,35 @@
+<div class="p-4" *ngIf="ticket">
+  <h2>🎫 Ticket #{{ ticket.id }} - {{ ticket.subject }}</h2>
+
+  <p><strong>Usuario:</strong> {{ ticket.user.username }} ({{ ticket.user.email }})</p>
+  <p><strong>Estado actual:</strong>
+    <span class="badge bg-info">{{ ticket.status }}</span>
+  </p>
+  <p><strong>Mensaje:</strong> {{ ticket.message }}</p>
+
+  <hr>
+
+  <h4>📌 Conversación</h4>
+  <ul class="list-group mb-3">
+    <li *ngFor="let r of ticket.responses" class="list-group-item">
+      <strong>{{ r.admin?.username || 'Admin' }}</strong>: {{ r.message }}
+      <small class="text-muted d-block">({{ r.createdAt | date:'short' }})</small>
+    </li>
+  </ul>
+
+  <div class="mb-3">
+    <textarea [(ngModel)]="responseMessage" class="form-control" placeholder="Escribe una respuesta..."></textarea>
+  </div>
+  <button class="btn btn-success me-2" (click)="respond()" [disabled]="!responseMessage.trim()">💬 Enviar</button>
+
+  <hr>
+
+  <h4>⚙️ Acciones</h4>
+  <button class="btn btn-warning me-2" (click)="updateStatus('IN_PROGRESS')">▶️ En progreso</button>
+  <button class="btn btn-success me-2" (click)="updateStatus('RESOLVED')">✅ Marcar como resuelto</button>
+  <button class="btn btn-dark me-2" (click)="closeTicket()">🛑 Cerrar ticket</button>
+</div>
+
+<div *ngIf="!ticket && !loading" class="alert alert-danger">
+  {{ error }}
+</div>

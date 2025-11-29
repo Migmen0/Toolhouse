@@ -1,0 +1,24 @@
+h2 {
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: var(--color-text);
+}
+
+p {
+  margin-bottom: 0.5rem;
+}
+
+textarea {
+  resize: none;
+  min-height: 80px;
+}
+
+.list-group-item {
+  font-size: 0.9rem;
+}
+
+button {
+  min-width: 140px;
+}
+
+

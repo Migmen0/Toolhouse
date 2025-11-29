@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificación de cuenta</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+        }
+        h2 {
+            color: #0d6efd;
+        }
+        p {
+            font-size: 16px;
+            color: #333333;
+        }
+        a.button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background-color: #0d6efd;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        a.button:hover {
+            background-color: #0b5ed7;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Verifica tu cuenta</h2>
+    <p>Bienvenido a ToolHouse 🎉</p>
+    <p>Haz clic en el botón de abajo para activar tu cuenta:</p>
+    <a class="button" href="{{verifyLink}}" target="_blank">Verificar cuenta</a>
+    <p>Si no creaste esta cuenta, ignora este correo.</p>
+    <div class="footer">
+        <p>&copy; {{year}} ToolHouse. Todos los derechos reservados.</p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<div class="container py-4">
+  <h2>🛒 Mi Carrito</h2>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <table *ngIf="items.length > 0" class="table table-striped mt-3">
+    <thead>
+    <tr>
+      <th>Producto</th>
+      <th>Precio</th>
+      <th>Cantidad</th>
+      <th>Subtotal</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let item of items">
+      <td>{{ item.productName }}</td>
+      <td>{{ item.price | currency }}</td>
+      <td>
+        <input
+          type="number"
+          min="1"
+          [ngModel]="item.quantity"
+          (ngModelChange)="updateQuantity(item.productId, $event)"
+          class="form-control w-50"
+        />
+      </td>
+      <td>{{ item.price * item.quantity | currency }}</td>
+      <td>
+        <button
+          class="btn btn-danger btn-sm"
+          (click)="removeItem(item.productId)"
+        >
+          🗑
+        </button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="items.length === 0" class="alert alert-secondary mt-3">
+    Tu carrito está vacío.
+  </div>
+
+  <div
+    class="d-flex justify-content-between mt-3"
+    *ngIf="items.length > 0"
+  >
+    <button class="btn btn-outline-danger" (click)="clearCart()">
+      Vaciar carrito
+    </button>
+    <h4>Total: {{ total | currency }}</h4>
+  </div>
+
+  <div class="mt-3" *ngIf="items.length > 0">
+    <button class="btn btn-success" (click)="checkout()">
+      Finalizar compra
+    </button>
+  </div>
+</div>

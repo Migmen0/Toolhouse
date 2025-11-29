@@ -1,0 +1,35 @@
+<div class="p-3">
+  <h2>🎫 Mis Tickets de Soporte</h2>
+
+  <button class="btn btn-primary my-2" (click)="createTicket()">➕ Nuevo Ticket</button>
+
+  <div *ngIf="loading" class="alert alert-info">Cargando...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <table *ngIf="tickets.length > 0" class="table table-striped">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Asunto</th>
+      <th>Estado</th>
+      <th>Creado</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let ticket of tickets">
+      <td>{{ ticket.id }}</td>
+      <td>{{ ticket.subject }}</td>
+      <td>{{ ticket.status }}</td>
+      <td>{{ ticket.createdAt | date:'short' }}</td>
+      <td>
+        <button class="btn btn-sm btn-info" (click)="goToDetail(ticket.id)">👁️ Ver</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && tickets.length === 0" class="alert alert-secondary">
+    No tienes tickets creados.
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="container py-4">
+  <h2>📦 Gestión de Órdenes</h2>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center my-4">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <!-- Tabla -->
+  <table *ngIf="!loading && orders.length > 0" class="table table-striped align-middle shadow-sm">
+    <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Cliente</th>
+      <th>Total</th>
+      <th>Estado</th>
+      <th>Fecha</th>
+      <th class="text-center">Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let order of orders; trackBy: trackByOrderId">
+      <td>{{ order.id }}</td>
+      <td>{{ order.username }}</td>
+      <td>{{ order.total | currency:'USD' }}</td>
+      <td>
+          <span class="badge"
+                [ngClass]="{
+              'bg-warning': order.status === 'PENDING',
+              'bg-success': order.status === 'PAID' || order.status === 'SHIPPED' || order.status === 'DELIVERED',
+              'bg-danger': order.status === 'CANCELLED' || order.status === 'REFUNDED',
+              'bg-secondary': !order.status
+            }">
+            {{ order.status | titlecase }}
+          </span>
+      </td>
+      <td>{{ order.createdAt | date:'short' }}</td>
+      <td class="text-center">
+        <button class="btn btn-sm btn-info" (click)="goToDetail(order.id)">
+          🔍 Ver
+        </button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <!-- Sin órdenes -->
+  <div *ngIf="!loading && orders.length === 0" class="alert alert-secondary">
+    📭 No hay órdenes registradas.
+  </div>
+</div>
+
+

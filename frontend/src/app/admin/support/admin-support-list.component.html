@@ -1,0 +1,65 @@
+<div class="p-4">
+  <h2>🎫 Tickets de Soporte</h2>
+
+  <div *ngIf="loading" class="alert alert-info">Cargando tickets...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <table *ngIf="tickets.length > 0" class="table table-striped mt-3">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Usuario</th>
+      <th>Asunto</th>
+      <th>Estado</th>
+      <th>Creado</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let ticket of tickets; trackBy: trackByTicketId">
+      <td>{{ ticket.id }}</td>
+
+      <!-- 🔹 Evita errores si ticket.user es null -->
+      <td>
+        {{ ticket.user?.username || '— Sin usuario —' }}
+        <small *ngIf="ticket.user?.email" class="text-muted">
+          ({{ ticket.user.email }})
+        </small>
+      </td>
+
+      <td>{{ ticket.subject }}</td>
+
+      <td>
+          <span
+            class="badge"
+            [ngClass]="{
+              'bg-secondary': ticket.status === 'OPEN',
+              'bg-info': ticket.status === 'IN_PROGRESS',
+              'bg-success': ticket.status === 'RESOLVED',
+              'bg-dark': ticket.status === 'CLOSED'
+            }"
+          >
+            {{ ticket.status }}
+          </span>
+      </td>
+
+      <td>{{ ticket.createdAt | date: 'short' }}</td>
+
+      <td>
+        <button
+          class="btn btn-sm btn-primary"
+          (click)="viewDetail(ticket.id)"
+        >
+          🔍 Ver
+        </button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && tickets.length === 0" class="alert alert-secondary">
+    No hay tickets abiertos.
+  </div>
+</div>
+
+

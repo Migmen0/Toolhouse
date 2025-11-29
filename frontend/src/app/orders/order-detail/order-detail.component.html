@@ -1,0 +1,65 @@
+<div class="container py-4" *ngIf="!loading && order">
+  <h2>Orden #{{ order.id }}</h2>
+
+  <ul class="list-group mb-3">
+    <li class="list-group-item"><b>Usuario:</b> {{ order.username }}</li>
+    <li class="list-group-item"><b>Total:</b> {{ order.total | currency }}</li>
+    <li class="list-group-item"><b>Estado:</b> {{ order.status }}</li>
+    <li class="list-group-item"><b>Fecha:</b> {{ order.createdAt | date:'short' }}</li>
+
+    <!-- 🆕 Campos añadidos -->
+    <li class="list-group-item" *ngIf="order.shippingAddress">
+      <b>Dirección de envío:</b> {{ order.shippingAddress }}
+    </li>
+    <li class="list-group-item" *ngIf="order.notes">
+      <b>Notas:</b> {{ order.notes }}
+    </li>
+  </ul>
+
+  <h4>Productos</h4>
+  <table class="table table-sm">
+    <thead>
+    <tr>
+      <th>Producto</th>
+      <th>Cantidad</th>
+      <th>Precio</th>
+      <th>Subtotal</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let item of order.items">
+      <td>{{ item.productName }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.price | currency }}</td>
+      <td>{{ item.subtotal | currency }}</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div class="mt-3">
+    <button class="btn btn-secondary" routerLink="/orders">🔙 Volver</button>
+
+    <!-- Controles solo para ADMIN -->
+    <ng-container *ngIf="isAdmin">
+      <div class="mt-3">
+        <label class="form-label">Cambiar estado:</label>
+        <select #newStatus class="form-select w-auto d-inline-block me-2">
+          <option value="PENDING">Pendiente</option>
+          <option value="PAID">Pagada</option>
+          <option value="SHIPPED">Enviada</option>
+          <option value="DELIVERED">Entregada</option>
+          <option value="CANCELLED">Cancelada</option>
+          <option value="REFUNDED">Reembolsada</option>
+        </select>
+        <button class="btn btn-primary"
+                (click)="updateStatus(newStatus.value)">
+          💾 Guardar
+        </button>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+<div *ngIf="loading" class="text-muted">Cargando...</div>
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+

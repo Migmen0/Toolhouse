@@ -1,0 +1,47 @@
+<div class="support-create container py-4">
+  <h2>📝 Nuevo Ticket de Soporte</h2>
+  <p class="text-muted">Describe tu problema y nuestro equipo te ayudará lo antes posible.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="mb-3">
+      <label class="form-label">Asunto</label>
+      <input
+        type="text"
+        formControlName="subject"
+        class="form-control"
+        placeholder="Ej: No puedo acceder a mi cuenta"
+      />
+      <div class="text-danger small mt-1" *ngIf="form.get('subject')?.touched && form.get('subject')?.invalid">
+        El asunto es obligatorio (mínimo 3 caracteres).
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Mensaje</label>
+      <textarea
+        formControlName="message"
+        rows="5"
+        class="form-control"
+        placeholder="Describe el problema con detalle..."
+      ></textarea>
+      <div class="text-danger small mt-1" *ngIf="form.get('message')?.touched && form.get('message')?.invalid">
+        El mensaje es obligatorio (mínimo 10 caracteres).
+      </div>
+    </div>
+
+    <!-- Mensajes visuales -->
+    <div *ngIf="successVisible" class="alert alert-success text-center">
+      ✅ Ticket creado correctamente
+    </div>
+    <div *ngIf="errorVisible" class="alert alert-danger text-center">
+      ❌ Error al enviar el ticket
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 mt-3" [disabled]="loading || form.invalid">
+      <span *ngIf="!loading">📨 Enviar Ticket</span>
+      <span *ngIf="loading">⏳ Enviando...</span>
+    </button>
+  </form>
+</div>
+
+

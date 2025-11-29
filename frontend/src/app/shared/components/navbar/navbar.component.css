@@ -1,0 +1,62 @@
+.navbar {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-bottom: none;
+  padding: 0.6rem 1.2rem;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #fff !important;
+  letter-spacing: 0.5px;
+}
+
+.nav-link {
+  color: #fff !important;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  opacity: 0.8;
+}
+
+.badge {
+  font-size: 0.75rem;
+  background: #fff;
+  color: var(--color-primary);
+  border-radius: 50%;
+  padding: 0.4em 0.6em;
+}
+
+.btn-outline-secondary {
+  border: 1px solid rgba(255,255,255,0.3);
+  background: transparent;
+  color: #fff;
+}
+.btn-outline-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+/* Forzar texto negro en el dropdown de notificaciones */
+.dropdown-menu {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Forzar color negro a los ítems */
+.dropdown-item {
+  color: #000000 !important;
+}
+
+/* Los <small> dentro del dropdown */
+.dropdown-item small {
+  color: #555 !important;
+}
+
+
+
+

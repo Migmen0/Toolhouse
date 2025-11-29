@@ -1,0 +1,47 @@
+<nav class="sidebar" [class.collapsed]="collapsed">
+  <div class="sidebar-header" (click)="onToggle()">
+    <h4 *ngIf="!collapsed">⚙️ Admin</h4>
+    <span *ngIf="collapsed">⚙️</span>
+  </div>
+
+
+  <ul class="nav flex-column">
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="active">
+        📊 <span *ngIf="!collapsed">Dashboard</span>
+      </a>
+    </li>
+
+
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/admin/categories" routerLinkActive="active">
+        📂 <span *ngIf="!collapsed">Categorías</span>
+      </a>
+    </li>
+
+
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/admin/products" routerLinkActive="active">
+        🛠️ <span *ngIf="!collapsed">Productos</span>
+      </a>
+    </li>
+
+
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/admin/orders" routerLinkActive="active">
+        🧾 <span *ngIf="!collapsed">Órdenes</span>
+      </a>
+    </li>
+
+
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/admin/support" routerLinkActive="active">
+        🎫 <span *ngIf="!collapsed">Soporte</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+
+
+

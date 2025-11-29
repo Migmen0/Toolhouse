@@ -1,0 +1,84 @@
+<div class="container py-4">
+  <h2>📊 Panel de Administración</h2>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="alert alert-info text-center">
+    <div class="spinner-border spinner-border-sm me-2"></div>
+    Cargando métricas...
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+    <button class="btn btn-sm btn-light ms-2" (click)="loadStats()">🔄 Reintentar</button>
+  </div>
+
+  <!-- Métricas principales -->
+  <div class="row mt-4 g-3" *ngIf="!loading">
+    <div
+      class="col-md-3 col-sm-6"
+      *ngFor="let card of [
+        { title: 'Usuarios', value: stats.users, icon: '👤', class: 'users' },
+        { title: 'Productos', value: stats.products, icon: '📦', class: 'products' },
+        { title: 'Órdenes', value: stats.orders, icon: '🛒', class: 'orders' },
+        { title: 'Tickets', value: stats.support, icon: '🎫', class: 'support' }
+      ]"
+    >
+      <div class="card text-center metric-card shadow-sm border-0 {{ card.class }}">
+        <div class="card-body">
+          <div class="icon">{{ card.icon }}</div>
+          <h5 class="card-title">{{ card.title }}</h5>
+          <p class="metric">{{ card.value }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔹 Tickets detallados -->
+  <div class="card mt-4 shadow-sm border-0">
+    <div class="card-body text-center">
+      <h4>🎟️ Estado de Tickets</h4>
+      <div class="row mt-3 text-center">
+        <div class="col-md-3 col-6">
+          <div class="p-2 bg-light rounded shadow-sm">
+            <strong>🟢 Abiertos</strong>
+            <p class="fs-4 mb-0">{{ ticketStats.open }}</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="p-2 bg-light rounded shadow-sm">
+            <strong>🟡 En progreso</strong>
+            <p class="fs-4 mb-0">{{ ticketStats.inProgress }}</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mt-3 mt-md-0">
+          <div class="p-2 bg-light rounded shadow-sm">
+            <strong>🔵 Resueltos</strong>
+            <p class="fs-4 mb-0">{{ ticketStats.resolved }}</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mt-3 mt-md-0">
+          <div class="p-2 bg-light rounded shadow-sm">
+            <strong>⚫ Cerrados</strong>
+            <p class="fs-4 mb-0">{{ ticketStats.closed }}</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-outline-primary mt-3" (click)="goToTickets()">
+        📋 Ver todos los tickets
+      </button>
+    </div>
+  </div>
+
+  <!-- 🔹 Accesos rápidos -->
+  <div class="quick-actions mt-5">
+    <h4 class="mb-3">⚙️ Accesos rápidos</h4>
+    <div class="d-flex flex-wrap gap-3">
+      <button class="btn btn-success" (click)="goToCreateProduct()">➕ Nuevo Producto</button>
+      <button class="btn btn-primary" (click)="goToCreateCategory()">📂 Nueva Categoría</button>
+      <button class="btn btn-outline-success" (click)="goToProducts()">📦 Ver Productos</button>
+      <button class="btn btn-outline-primary" (click)="goToCategories()">📁 Ver Categorías</button>
+    </div>
+  </div>
+</div>

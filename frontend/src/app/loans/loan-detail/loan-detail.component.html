@@ -1,0 +1,24 @@
+<div class="container py-4" *ngIf="!loading && loan; else loadingTpl">
+  <h2>Detalle del Préstamo #{{ loan?.id }}</h2>
+
+  <ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Herramienta:</strong> {{ loan?.toolId }}</li>
+    <li class="list-group-item"><strong>Usuario:</strong> {{ loan?.userId }}</li>
+    <li class="list-group-item"><strong>Inicio:</strong> {{ loan?.startDate | date }}</li>
+    <li class="list-group-item"><strong>Fin:</strong> {{ loan?.endDate | date }}</li>
+    <li class="list-group-item"><strong>Estado:</strong> {{ loan?.status }}</li>
+  </ul>
+
+  <button class="btn btn-secondary" (click)="goBack()">⬅ Volver</button>
+  <a class="btn btn-primary ms-2" [routerLink]="['/loans', loan?.id, 'edit']">✏️ Editar</a>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+</ng-template>
+
+<div *ngIf="error" class="alert alert-danger mt-3">{{ error }}</div>

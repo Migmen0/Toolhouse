@@ -1,0 +1,38 @@
+<div class="container py-4">
+  <h2>Préstamos</h2>
+
+  <button class="btn btn-primary mb-3" (click)="newLoan()">➕ Nuevo préstamo</button>
+
+  <table class="table table-striped" *ngIf="!loading && loans.length > 0">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Herramienta</th>
+      <th>Usuario</th>
+      <th>Inicio</th>
+      <th>Fin</th>
+      <th>Estado</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let loan of loans" (click)="goToDetail(loan.id)" style="cursor: pointer">
+      <td>{{ loan.id }}</td>
+      <td>{{ loan.toolId }}</td>
+      <td>{{ loan.userId }}</td>
+      <td>{{ loan.startDate | date }}</td>
+      <td>{{ loan.endDate | date }}</td>
+      <td>
+        <span class="badge bg-secondary">{{ loan.status }}</span>
+      </td>
+      <td>
+        <a class="btn btn-sm btn-outline-primary" [routerLink]="['/loans', loan.id, 'edit']">Editar</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && loans.length === 0" class="alert alert-info">
+    No hay préstamos registrados.
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="admin-container" [class.sidebar-collapsed]="isCollapsed">
+  <!-- Sidebar -->
+  <app-admin-sidebar
+    [collapsed]="isCollapsed"
+    (toggle)="toggleSidebar()"
+  ></app-admin-sidebar>
+
+
+  <!-- Contenido principal -->
+  <div class="admin-main">
+    <!-- Navbar superior -->
+    <nav class="admin-navbar">
+      <div class="navbar-left">
+        <button class="btn btn-outline-secondary btn-sm me-2" (click)="toggleSidebar()">
+          ☰
+        </button>
+        <h4>📊 Panel de Administración</h4>
+      </div>
+      <div class="navbar-right">
+        <button class="btn btn-sm btn-light me-2" (click)="goHome()">🏠 Dashboard</button>
+        <button class="btn btn-sm btn-danger" (click)="logout()">🚪 Cerrar sesión</button>
+      </div>
+    </nav>
+
+
+    <!-- Contenido dinámico -->
+    <div class="admin-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
+
+
+
+

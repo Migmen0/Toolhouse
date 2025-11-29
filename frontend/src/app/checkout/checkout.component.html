@@ -1,0 +1,109 @@
+<!-- ✅ src/app/orders/checkout/checkout.component.html -->
+<div class="container py-4">
+  <h2>🧾 Confirmar compra</h2>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div *ngIf="items.length === 0" class="alert alert-warning">
+    Tu carrito está vacío. <a routerLink="/cart">Ir al carrito</a>
+  </div>
+
+  <div *ngIf="items.length > 0">
+    <h4>Resumen del pedido</h4>
+    <table class="table table-striped mt-3">
+      <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Subtotal</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let item of items">
+        <td>{{ item.productName }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.price | currency }}</td>
+        <td>{{ item.price * item.quantity | currency }}</td>
+      </tr>
+      </tbody>
+    </table>
+
+    <h4 class="mt-3 text-end">
+      Total: <strong>{{ total | currency }}</strong>
+    </h4>
+
+    <hr class="my-4" />
+
+    <h4>Datos de envío y pago</h4>
+
+    <form (ngSubmit)="confirmCheckout()" #checkoutForm="ngForm">
+      <div class="mt-3">
+        <label class="form-label">📍 Dirección de envío</label>
+        <input
+          type="text"
+          class="form-control"
+          name="address"
+          [(ngModel)]="shippingAddress"
+          required
+          placeholder="Ej: Calle 10 #20-30, Bogotá"
+        />
+      </div>
+
+      <div class="mt-3">
+        <label class="form-label">📞 Teléfono de contacto</label>
+        <input
+          type="tel"
+          class="form-control"
+          name="phone"
+          [(ngModel)]="phone"
+          pattern="[0-9]{10}"
+          required
+          placeholder="Ej: 3001234567"
+        />
+      </div>
+
+      <div class="mt-3">
+        <label class="form-label">💳 Método de pago</label>
+        <select
+          class="form-select"
+          name="paymentMethod"
+          [(ngModel)]="paymentMethod"
+          required
+        >
+          <option value="" disabled selected>Selecciona un método</option>
+          <option value="NEQUI">Nequi</option>
+          <option value="PSE">PSE</option>
+          <option value="DAVIPLATA">Daviplata</option>
+          <option value="EFECTIVO">Efectivo</option>
+        </select>
+      </div>
+
+      <div class="mt-3">
+        <label class="form-label">📝 Notas (opcional)</label>
+        <textarea
+          class="form-control"
+          name="notes"
+          [(ngModel)]="notes"
+          rows="2"
+          placeholder="Instrucciones especiales o referencias"
+        ></textarea>
+      </div>
+
+      <div class="mt-4 d-flex gap-2">
+        <button
+          class="btn btn-success"
+          type="submit"
+          [disabled]="loading || !checkoutForm.valid"
+        >
+          {{ loading ? 'Procesando...' : 'Confirmar compra ✅' }}
+        </button>
+        <button class="btn btn-secondary" routerLink="/cart" type="button">
+          ⬅ Volver al carrito
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+

@@ -1,0 +1,4 @@
+En caso de que no funcione 
+sample_data y schema
+
+usar toolhouse_backup, es el respaldo completo de la base de datos, con los datos de prueba

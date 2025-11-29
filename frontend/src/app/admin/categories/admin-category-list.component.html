@@ -1,0 +1,40 @@
+<div class="p-4">
+  <h2>📂 Gestión de Categorías</h2>
+
+  <button class="btn btn-primary mb-3" (click)="goToCreate()">
+    ➕ Nueva Categoría
+  </button>
+
+  <div *ngIf="loading" class="alert alert-info">Cargando categorías...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <table *ngIf="categories.length > 0" class="table table-striped mt-3">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let category of categories; trackBy: trackByCategoryId">
+      <td>{{ category.id }}</td>
+      <td>{{ category.name }}</td>
+      <td>{{ category.description || '—' }}</td>
+      <td>
+        <button class="btn btn-sm btn-warning me-2" (click)="goToEdit(category.id)">
+          ✏️ Editar
+        </button>
+        <button class="btn btn-sm btn-danger" (click)="deleteCategory(category.id)">
+          🗑️ Eliminar
+        </button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && categories.length === 0" class="alert alert-secondary">
+    No hay categorías registradas.
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<!-- src/app/admin/users/user-detail.component.html -->
+<div class="container py-4" *ngIf="!loading && user">
+  <h2 class="mb-4">👤 Detalle del Usuario</h2>
+
+  <!-- Datos principales -->
+  <ul class="list-group mb-4">
+    <li class="list-group-item"><strong>ID:</strong> {{ user.id }}</li>
+    <li class="list-group-item"><strong>Usuario:</strong> {{ user.username }}</li>
+    <li class="list-group-item"><strong>Email:</strong> {{ user.email }}</li>
+    <li class="list-group-item"><strong>Verificado:</strong> {{ user.verified ? 'Sí' : 'No' }}</li>
+    <li class="list-group-item">
+      <strong>Activo:</strong>
+      <span class="badge" [ngClass]="user.enabled ? 'bg-success' : 'bg-secondary'">
+        {{ user.enabled ? 'Sí' : 'No' }}
+      </span>
+    </li>
+  </ul>
+
+  <!-- Roles -->
+  <h4>Roles</h4>
+  <div class="roles-container mb-3">
+    <div *ngFor="let role of allRoles" class="form-check form-check-inline">
+      <input
+        type="checkbox"
+        class="form-check-input"
+        [checked]="selectedRoles.includes(role)"
+        (change)="toggleRole(role)"
+        [id]="role"
+      />
+      <label class="form-check-label" [for]="role">{{ role }}</label>
+    </div>
+  </div>
+
+  <!-- Acciones -->
+  <div class="actions">
+    <button class="btn btn-primary me-2" (click)="saveRoles()">💾 Guardar Roles</button>
+    <button class="btn btn-warning me-2" (click)="toggleEnabled()">
+      {{ user.enabled ? '🚫 Deshabilitar' : '✅ Habilitar' }}
+    </button>
+    <button class="btn btn-secondary" (click)="goBack()">⬅️ Volver</button>
+  </div>
+</div>
+
+<!-- Loading y error -->
+<div *ngIf="loading" class="alert alert-info">Cargando...</div>
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+

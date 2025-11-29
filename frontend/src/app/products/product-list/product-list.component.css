@@ -1,0 +1,74 @@
+/* 🔍 Barra de filtros */
+.filter-bar {
+  background: var(--color-surface);
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* 🧾 Tarjetas de producto */
+.product-card {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-surface);
+  transition: all 0.3s ease;
+  border: 1px solid #eee;
+  color: var(--color-dark);
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* 🖼 Imagen */
+.product-image {
+  height: 230px;
+  object-fit: cover;
+  border-bottom: 1px solid #eee;
+}
+
+/* 📁 Sin imagen */
+.no-image {
+  background-color: #f3f3f3;
+  color: #888;
+  font-style: italic;
+  height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 💬 Descripción dentro de tarjeta */
+.product-card p,
+.product-card .text-muted {
+  color: var(--color-dark) !important;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+/* 💰 Precio */
+.price {
+  font-weight: bold;
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+/* 🌙 Modo oscuro */
+:host ::ng-deep(:root[data-theme="dark"] .product-card),
+:host ::ng-deep(:root[data-theme="dark"] .product-card .text-muted),
+:host ::ng-deep(:root[data-theme="dark"] .product-card p) {
+  color: #f1f1f1 !important; /* blanco suave */
+  background-color: var(--color-surface);
+}
+
+/* 📱 Responsividad */
+@media (max-width: 768px) {
+  .product-image {
+    height: 180px;
+  }
+}
+
+

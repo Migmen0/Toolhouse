@@ -1,0 +1,49 @@
+.hero-section {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: #fff;
+}
+
+
+.search-bar {
+  max-width: 500px;
+}
+
+
+.category-card {
+  background: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.category-card:hover {
+  background: #f8f9fa;
+  transform: translateY(-5px);
+}
+
+
+.product-card {
+  transition: all 0.3s ease-in-out;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.product-card img {
+  height: 200px;
+  object-fit: cover;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+.no-image {
+  background: #f1f1f1;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+
